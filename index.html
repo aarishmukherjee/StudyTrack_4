@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f7fc">
+  <title>Study Track | Your space to make progress</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#dashboard"><span class="brand-mark">S</span> Study<span>Track</span><i>.</i></a>
+
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="navigation">
+        <a class="nav-link active" href="#dashboard"><span>⌂</span> Dashboard</a>
+        <a class="nav-link" href="#assignments"><span>▤</span> Assignments</a>
+        <a class="nav-link" href="#focus"><span>◷</span> Focus room</a>
+        <a class="nav-link" href="#achievements"><span>✦</span> Achievements</a>
+        <a class="nav-link" href="#settings"><span>⚙</span> Appearance</a>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="sidebar-quote">
+        <span class="sparkle">✦</span>
+        <strong>Keep showing up.</strong>
+        <p>Progress is built one session at a time.</p>
+      </div>
+      <div class="account-area">
+        <div class="avatar" id="accountAvatar">S</div>
+        <div class="account-copy">
+          <strong id="accountName">Guest student</strong>
+          <small id="accountStatus">Your study space</small>
+        </div>
+        <button class="icon-button" id="accountButton" aria-label="Account options">•••</button>
+      </div>
+    </aside>
+
+    <main class="main-content" id="dashboard">
+      <header class="topbar">
+        <div class="mobile-brand">Study<span>Track</span><i>.</i></div>
+        <div class="topbar-date" id="todayDate"></div>
+        <button class="primary-button small" id="topAuthButton">Sign in / Sign up</button>
+      </header>
+
+      <section class="welcome-row">
+        <div>
+          <div class="eyebrow">YOUR PERSONAL STUDY SPACE</div>
+          <h1 id="greeting">Make today count. <span>✦</span></h1>
+          <p class="muted">A little progress every day adds up.</p>
+        </div>
+        <div class="streak-chip"><span>🔥</span><strong id="streakCount">0</strong><small>day streak</small></div>
+      </section>
+
+      <section class="hero-card">
+        <div class="hero-content">
+          <div class="hero-kicker">YOUR DAY, YOUR PACE ✨</div>
+          <h2>Small steps.<br><span>Big progress.</span></h2>
+          <p>Get organized, find your focus, and make your next study session count.</p>
+          <a class="hero-link" href="#assignments">See my assignments <span>→</span></a>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="hero-orbit orbit-one"></div>
+          <div class="hero-orbit orbit-two"></div>
+          <div class="hero-note">
+            <span>DAILY REMINDER</span>
+            <strong>You've got this.</strong>
+            <div class="mini-progress"><i></i></div>
+            <small>One task at a time.</small>
+          </div>
+          <div class="hero-star">✳</div>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon blue-icon">▤</span><span class="stat-label">ASSIGNMENTS</span></div>
+          <strong class="stat-number" id="totalCount">0</strong>
+          <small class="stat-foot">On your list</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon coral-icon">◷</span><span class="stat-label">DUE SOON</span></div>
+          <strong class="stat-number" id="dueCount">0</strong>
+          <small class="stat-foot">Next 3 days</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon green-icon">✓</span><span class="stat-label">COMPLETED</span></div>
+          <strong class="stat-number" id="doneCount">0</strong>
+          <small class="stat-foot">Look at you go!</small>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span class="stat-icon purple-icon">⚡</span><span class="stat-label">YOUR XP</span></div>
+          <strong class="stat-number" id="xpCount">0</strong>
+          <small class="stat-foot" id="levelLabel">Level 1 learner</small>
+        </article>
+      </section>
+
+      <div class="dashboard-grid">
+        <section class="panel assignment-panel" id="assignments">
+          <div class="panel-heading">
+            <div><div class="eyebrow">STAY ON TRACK</div><h2>My assignments</h2></div>
+            <span class="soft-pill" id="taskCount">0 tasks</span>
+          </div>
+
+          <form id="assignmentForm" class="assignment-form">
+            <label class="sr-only" for="taskInput">Assignment name</label>
+            <input id="taskInput" maxlength="120" placeholder="What do you need to get done?" required>
+            <div class="assignment-fields">
+              <select id="subjectInput" required aria-label="Subject">
+                <option value="">Choose subject</option>
+                <option>Math</option><option>Science</option><option>English</option>
+                <option>Social Studies</option><option>Language</option><option>Art</option>
+                <option>Music</option><option>Other</option>
+              </select>
+              <input id="dueInput" type="date" required aria-label="Due date">
+              <select id="priorityInput" aria-label="Priority">
+                <option value="Normal">Normal</option><option value="High">High priority</option><option value="Low">Low priority</option>
+              </select>
+              <button class="primary-button" type="submit">+ Add task</button>
+            </div>
+          </form>
+
+          <div class="list-toolbar">
+            <div class="filter-tabs" role="group" aria-label="Filter assignments">
+              <button class="filter-tab active" data-filter="all" type="button">All</button>
+              <button class="filter-tab" data-filter="active" type="button">To do</button>
+              <button class="filter-tab" data-filter="completed" type="button">Done</button>
+            </div>
+            <select id="sortSelect" class="sort-select" aria-label="Sort assignments">
+              <option value="date">Due date</option><option value="priority">Priority</option><option value="newest">Recently added</option>
+            </select>
+          </div>
+          <div id="taskList" class="task-list">
+            <div class="empty-state"><span>✦</span><strong>Your workspace is clear!</strong><p>Add your first assignment to get started.</p></div>
+          </div>
+        </section>
+
+        <div class="right-column">
+          <section class="panel progress-panel">
+            <div class="eyebrow">YOUR ACCOMPLISHMENTS</div>
+            <h2>Progress</h2>
+            <div class="progress-summary"><strong id="progressPercent">0%</strong><span>completed</span></div>
+            <div class="progress-track"><div id="progressBar"></div></div>
+            <p class="muted small-copy" id="progressCaption">Every task is a fresh start.</p>
+          </section>
+
+          <section class="panel timer-panel" id="focus">
+            <div class="eyebrow">FOCUS MODE</div>
+            <h2>Focus room</h2>
+            <p class="muted small-copy">Pick a session and settle in.</p>
+            <div class="timer-modes">
+              <button class="timer-mode active" data-minutes="25" type="button">Focus</button>
+              <button class="timer-mode" data-minutes="5" type="button">Short break</button>
+              <button class="timer-mode" data-minutes="15" type="button">Long break</button>
+            </div>
+            <div class="timer-display" id="timerDisplay">25:00</div>
+            <div class="timer-status" id="timerStatus">Ready when you are.</div>
+            <div class="timer-controls">
+              <button class="primary-button" id="startTimer" type="button">Start focus</button>
+              <button class="secondary-button" id="resetTimer" type="button">Reset</button>
+            </div>
+            <div class="session-note">🎧 Put distractions aside. You've got this.</div>
+          </section>
+
+          <section class="quote-card">
+            <div class="quote-kicker">✦ YOUR DAILY BOOST</div>
+            <p id="quoteText">"You don't have to be perfect. You just have to begin."</p>
+            <div class="quote-bottom"><span id="quoteAuthor">A little reminder</span><button id="newQuote" type="button" aria-label="New quote">↻</button></div>
+          </section>
+        </div>
+      </div>
+
+      <section class="panel achievements-panel" id="achievements">
+        <div class="panel-heading">
+          <div><div class="eyebrow">LITTLE WINS ADD UP</div><h2>Your achievements</h2></div>
+          <span class="soft-pill" id="achievementCount">0 / 4 unlocked</span>
+        </div>
+        <div class="achievement-grid">
+          <article class="achievement locked" id="achievementFirst"><span>🚀</span><strong>First step</strong><small>Complete your first assignment</small></article>
+          <article class="achievement locked" id="achievementFive"><span>⭐</span><strong>On a roll</strong><small>Complete 5 assignments</small></article>
+          <article class="achievement locked" id="achievementFocus"><span>🎯</span><strong>Deep focus</strong><small>Finish a focus session</small></article>
+          <article class="achievement locked" id="achievementStreak"><span>🔥</span><strong>Consistency</strong><small>Build a 3-day streak</small></article>
+        </div>
+      </section>
+
+      <section class="panel settings-panel" id="settings">
+        <div class="eyebrow">MAKE IT YOURS</div>
+        <h2>Your study space</h2>
+        <p class="muted small-copy">Choose a theme or bring your own background.</p>
+        <div class="settings-subheading">COLOR THEMES</div>
+        <div class="theme-grid">
+          <button class="theme-choice" data-theme="cloud" style="--swatch:#f4f7fc" type="button"><i></i>Cloud</button>
+          <button class="theme-choice" data-theme="ocean" style="--swatch:#dceeff" type="button"><i></i>Ocean</button>
+          <button class="theme-choice" data-theme="cherry" style="--swatch:#ffe0e0" type="button"><i></i>Cherry</button>
+          <button class="theme-choice" data-theme="sakura" style="--swatch:#ffe5ef" type="button"><i></i>Sakura</button>
+          <button class="theme-choice" data-theme="mint" style="--swatch:#ddf5e9" type="button"><i></i>Mint</button>
+          <button class="theme-choice" data-theme="peach" style="--swatch:#ffe8d6" type="button"><i></i>Peach</button>
+          <button class="theme-choice" data-theme="lemon" style="--swatch:#fff5cc" type="button"><i></i>Lemon</button>
+          <button class="theme-choice" data-theme="sky" style="--swatch:#ddf7fa" type="button"><i></i>Sky</button>
+          <button class="theme-choice" data-theme="midnight" style="--swatch:#20283b" type="button"><i></i>Midnight</button>
+          <button class="theme-choice" data-theme="plum" style="--swatch:#302744" type="button"><i></i>Plum</button>
+        </div>
+        <div class="settings-subheading">CUSTOMIZE</div>
+        <div class="customize-row">
+          <label class="custom-color-label" for="customColor">Custom background color</label>
+          <input type="color" id="customColor" value="#f4f7fc">
+        </div>
+        <div class="background-upload">
+          <div><strong>Use your own background</strong><p class="muted small-copy">Choose an image from your device. It stays in this browser.</p></div>
+          <label class="upload-button" for="backgroundInput">↑ Upload image</label>
+          <input type="file" id="backgroundInput" accept="image/png,image/jpeg,image/webp" hidden>
+        </div>
+        <button class="text-button" id="removeBackground" type="button">Remove uploaded background</button>
+      </section>
+
+      <footer class="footer"><span>Made for your next big thing. ✦</span><span>StudyTrack © <span id="year"></span></span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-card">
+      <button class="modal-close" id="closeAuth" type="button" aria-label="Close">×</button>
+      <a class="brand modal-brand" href="#">Study<span>Track</span><i>.</i></a>
+      <div class="eyebrow">YOUR STUDY SPACE, YOUR WAY</div>
+      <h2 id="authTitle">Welcome back.</h2>
+      <p class="muted" id="authDescription">Sign in to continue your progress.</p>
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-mode="signin" type="button">Sign in</button>
+        <button class="auth-tab" data-auth-mode="signup" type="button">Create account</button>
+      </div>
+      <form id="authForm">
+        <label for="authEmail">Email</label>
+        <input id="authEmail" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label for="authPassword">Password</label>
+        <input id="authPassword" type="password" autocomplete="current-password" minlength="6" placeholder="At least 6 characters" required>
+        <label id="authNameLabel" class="hidden" for="authName">Your name</label>
+        <input id="authName" class="hidden" type="text" maxlength="40" autocomplete="name" placeholder="What should we call you?">
+        <button class="primary-button auth-submit" id="authSubmit" type="submit">Sign in</button>
+      </form>
+      <button class="text-button forgot-button" id="forgotPassword" type="button">Forgot password?</button>
+      <p class="auth-message" id="authMessage" role="status"></p>
+      <p class="auth-footnote">Free to use. No payment details. Ever.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
