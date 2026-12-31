@@ -14,6 +14,7 @@ const supabaseReady =
 const supabaseClient = supabaseReady
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
   : null;
+window.supabaseClient = supabaseClient;
 
 const $ = id => document.getElementById(id);
 
