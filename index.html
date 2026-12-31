@@ -155,9 +155,16 @@
             <h2>Focus room</h2>
             <p class="muted small-copy">Pick a session and settle in.</p>
             <div class="timer-modes">
-              <button class="timer-mode active" data-minutes="25" type="button">Focus</button>
-              <button class="timer-mode" data-minutes="5" type="button">Short break</button>
-              <button class="timer-mode" data-minutes="15" type="button">Long break</button>
+              <button class="timer-mode active" data-minutes="25" data-mode="focus" type="button">Focus</button>
+              <button class="timer-mode" data-minutes="5" data-mode="break" type="button">Short break</button>
+              <button class="timer-mode" data-minutes="15" data-mode="break" type="button">Long break</button>
+            </div>
+            <div class="focus-duration">
+              <label for="focusDuration">Focus length</label>
+              <div class="focus-duration-control">
+                <input id="focusDuration" type="number" min="1" max="180" step="1" value="25" inputmode="numeric" aria-label="Focus duration in minutes">
+                <span>minutes</span>
+              </div>
             </div>
             <div class="timer-display" id="timerDisplay">25:00</div>
             <div class="timer-status" id="timerStatus">Ready when you are.</div>
