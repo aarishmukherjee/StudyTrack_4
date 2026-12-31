@@ -767,7 +767,11 @@ $("authForm").addEventListener("submit", async event => {
       const { data, error } = await supabaseClient.auth.signUp({
         email,
         password,
-        options: { data: { display_name: name } }
+        options: {
+          data: { display_name: name },
+          // Return confirmation links to the exact page currently hosting StudyTrack.
+          emailRedirectTo: window.location.origin + window.location.pathname
+        }
       });
       if (error) throw error;
 
