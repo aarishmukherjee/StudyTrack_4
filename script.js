@@ -89,13 +89,13 @@ function safeText(value) {
 /* ---------- Assignments and cloud sync ---------- */
 
 async function loadAssignments() {
-  if (!currentUser || !supabase) {
+  if (!currentUser || !supabaseClient) {
     assignments = readLocalAssignments();
     renderAssignments();
     return;
   }
 
-  const { data, error } = await supabase
+  const { data, error } = await supabaseClient
     .from("assignments")
     .select("*")
     .eq("user_id", currentUser.id)
@@ -120,7 +120,7 @@ async function loadAssignments() {
 }
 
 async function saveTask(task) {
-  if (!currentUser || !supabase) {
+  if (!currentUser || !supabaseClient) {
     const index = assignments.findIndex(item => item.id === task.id);
     if (index >= 0) assignments[index] = task;
     else assignments.unshift(task);
@@ -139,7 +139,7 @@ async function saveTask(task) {
     completed: task.completed
   };
 
-  const { error } = await supabase.from("assignments").upsert(record);
+  const { error } = await supabaseClient.from("assignments").upsert(record);
   if (error) {
     console.error(error);
     toast("Couldn't save that assignment. Please try again.");
@@ -152,8 +152,8 @@ async function saveTask(task) {
 async function deleteTask(taskId) {
   if (!confirm("Delete this assignment?")) return;
 
-  if (currentUser && supabase) {
-    const { error } = await supabase
+  if (currentUser && supabaseClient) {
+    const { error } = await supabaseClient
       .from("assignments")
       .delete()
       .eq("id", taskId)
@@ -273,9 +273,9 @@ async function toggleTask(id, completed) {
     toast("Assignment completed! +10 XP ⭐");
   }
 
-  if (!currentUser || !supabase) writeLocalAssignments();
+  if (!currentUser || !supabaseClient) writeLocalAssignments();
   else {
-    const { error } = await supabase
+    const { error } = await supabaseClient
       .from("assignments")
       .update({ completed })
       .eq("id", id)
@@ -654,7 +654,7 @@ $("removeBackground").addEventListener("click", async () => {
 /* ---------- Authentication ---------- */
 
 function showAuth(mode = "signin") {
-  if (!supabase) {
+  if (!supabaseClient) {
     toast("Add your Supabase project URL and public key in script.js first.");
     return;
   }
@@ -707,7 +707,7 @@ $("authModal").addEventListener("click", event => {
 
 $("authForm").addEventListener("submit", async event => {
   event.preventDefault();
-  if (!supabase) return;
+  if (!supabaseClient) return;
 
   const email = $("authEmail").value.trim();
   const password = $("authPassword").value;
@@ -721,7 +721,7 @@ $("authForm").addEventListener("submit", async event => {
 
   try {
     if (authMode === "signup") {
-      const { data, error } = await supabase.auth.signUp({
+      const { data, error } = await supabaseClient.auth.signUp({
         email,
         password,
         options: { data: { display_name: name } }
@@ -737,7 +737,7 @@ $("authForm").addEventListener("submit", async event => {
         $("authMessage").textContent = "Account created! Check your email to confirm, then sign in.";
       }
     } else {
-      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
       if (error) throw error;
       await handleSignedIn(data.user);
       closeAuth();
@@ -752,7 +752,7 @@ $("authForm").addEventListener("submit", async event => {
 });
 
 $("forgotPassword").addEventListener("click", async () => {
-  if (!supabase) return;
+  if (!supabaseClient) return;
   const email = $("authEmail").value.trim();
   if (!email) {
     $("authMessage").textContent = "Enter your email address first.";
@@ -760,7 +760,7 @@ $("forgotPassword").addEventListener("click", async () => {
   }
 
   const redirectTo = `${window.location.origin}${window.location.pathname}`;
-  const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, { redirectTo });
   $("authMessage").textContent = error
     ? error.message
     : "If an account exists for that email, a password reset link will be sent.";
@@ -779,8 +779,8 @@ async function handleSignedIn(user) {
 }
 
 async function signOut() {
-  if (!supabase || !currentUser) return;
-  const { error } = await supabase.auth.signOut();
+  if (!supabaseClient || !currentUser) return;
+  const { error } = await supabaseClient.auth.signOut();
   if (error) return toast(error.message);
 
   currentUser = null;
@@ -794,16 +794,16 @@ async function signOut() {
 }
 
 async function initializeAuth() {
-  if (!supabase) {
+  if (!supabaseClient) {
     $("accountStatus").textContent = "Guest mode";
     $("topAuthButton").textContent = "Sign in / Sign up";
     return;
   }
 
-  const { data: { session } } = await supabase.auth.getSession();
+  const { data: { session } } = await supabaseClient.auth.getSession();
   if (session?.user) await handleSignedIn(session.user);
 
-  supabase.auth.onAuthStateChange((_event, session) => {
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
     if (session?.user && (!currentUser || currentUser.id !== session.user.id)) {
       handleSignedIn(session.user);
     } else if (!session && currentUser) {
