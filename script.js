@@ -3,8 +3,8 @@
    Add your Supabase details below.
 ========================================== */
 
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY";
+const SUPABASE_URL = "https://nvdjyvqibbqlnlzhkzxp.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Vx_w0wUn2OU7L1fx6zBwxw_OZuZXryV";
 
 const supabaseReady =
   SUPABASE_URL.startsWith("https://") &&
