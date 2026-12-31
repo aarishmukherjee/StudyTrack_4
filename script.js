@@ -305,7 +305,7 @@ async function toggleTask(id, completed) {
   task.completed = completed;
 
   if (!wasCompleted && completed) {
-    toast("Assignment completed! +10 XP ⭐");
+    window.dispatchEvent(new CustomEvent("studytrack:task-completed", { detail: { taskId: id } }));
   }
 
   if (!currentUser || !supabaseClient) writeLocalAssignments();
@@ -430,6 +430,7 @@ function updateStats() {
   $("streakCount").textContent = getStreak();
 
   updateAchievements(done);
+  if (typeof window.renderStudyTrackGamification === "function") window.renderStudyTrackGamification();
 }
 
 function updateAchievements(done) {
@@ -526,6 +527,7 @@ $("startTimer").addEventListener("click", () => {
       if (selectedMode === "focus") {
         focusSessions++;
         localStorage.setItem("stFocusSessions", String(focusSessions));
+        window.dispatchEvent(new CustomEvent("studytrack:focus-completed"));
         setStreak();
         updateStats();
         toast("Focus session complete! +25 XP 🎉");
