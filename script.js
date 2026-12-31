@@ -44,7 +44,17 @@ const quotes = [
   // Personal quotes supplied by Aarish.
   ["Don't chase success. Chase excellence and success will chase you.", "Aarish Mukherjee"],
   ["Be someone your younger self would look up to.", "Amay Bhardwaj"],
-  ["You miss 100% of the shots you don't take.", "Michael Jordan"]
+  ["You miss 100% of the shots you don't take.", "Michael Jordan"],
+
+  // Short, recognizable quotes from films and TV.
+  ["It ain't about how hard you hit. It's about how hard you can get hit and keep moving forward.", "Rocky Balboa, Rocky Balboa"],
+  ["I'm gonna make him an offer he can't refuse.", "The Godfather"],
+  ["Challenge accepted.", "Barney Stinson, How I Met Your Mother"],
+  ["Bingpot!", "Jake Peralta, Brooklyn Nine-Nine"],
+
+  // Real athlete quotes.
+  ["Everything negative, pressure, challenges, is all an opportunity for me to rise.", "Kobe Bryant"],
+  ["A champion is defined not by their wins but by how they can recover when they fall.", "Serena Williams"]
 ];
 
 function toast(message) {
