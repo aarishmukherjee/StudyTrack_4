@@ -46,15 +46,16 @@ const quotes = [
   ["Be someone your younger self would look up to.", "Amay Bhardwaj"],
   ["You miss 100% of the shots you don't take.", "Michael Jordan"],
 
-  // Short, recognizable quotes from films and TV.
+  // Film quote.
   ["It ain't about how hard you hit. It's about how hard you can get hit and keep moving forward.", "Rocky Balboa, Rocky Balboa"],
   ["I'm gonna make him an offer he can't refuse.", "The Godfather"],
-  ["Challenge accepted.", "Barney Stinson, How I Met Your Mother"],
-  ["Bingpot!", "Jake Peralta, Brooklyn Nine-Nine"],
 
   // Real athlete quotes.
   ["Everything negative, pressure, challenges, is all an opportunity for me to rise.", "Kobe Bryant"],
-  ["A champion is defined not by their wins but by how they can recover when they fall.", "Serena Williams"]
+  ["A champion is defined not by their wins but by how they can recover when they fall.", "Serena Williams"],
+  ["Be the hardest working person you can be. That's how you separate yourself from the competition.", "Stephen Curry"],
+  ["You have to be able to accept failure to get better.", "LeBron James"],
+  ["Obstacles don't have to stop you. If you run into a wall, don't turn around and give up. Figure out how to climb it, go through it, or work around it.", "Michael Jordan"]
 ];
 
 function toast(message) {
