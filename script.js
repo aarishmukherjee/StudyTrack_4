@@ -95,6 +95,18 @@ function todayString() {
   return local.toISOString().slice(0, 10);
 }
 
+function daysUntilDue(value) {
+  if (!value) return Infinity;
+  const today = Date.parse(todayString() + "T00:00:00");
+  const due = Date.parse(value + "T00:00:00");
+  return Math.round((due - today) / 86400000);
+}
+
+function isDueSoon(value) {
+  const days = daysUntilDue(value);
+  return days >= 0 && days <= 3;
+}
+
 function dateLabel(value) {
   if (!value) return "No due date";
   const date = new Date(`${value}T12:00:00`);
@@ -110,6 +122,8 @@ function safeText(value) {
 async function loadAssignments() {
   if (!currentUser || !supabaseClient) {
     assignments = readLocalAssignments();
+    assignments.forEach(task => { if (!task.completed && isDueSoon(task.due)) task.priority = "High"; });
+    writeLocalAssignments();
     renderAssignments();
     return;
   }
@@ -135,10 +149,16 @@ async function loadAssignments() {
       createdAt: row.created_at
     }));
   }
+  assignments.forEach(task => { if (!task.completed && isDueSoon(task.due)) task.priority = "High"; });
+  const urgent = assignments.filter(task => !task.completed && isDueSoon(task.due) && task.priority === "High");
+  if (currentUser && urgent.length) {
+    await Promise.all(urgent.map(task => supabaseClient.from("assignments").update({ priority: "High" }).eq("id", task.id).eq("user_id", currentUser.id)));
+  }
   renderAssignments();
 }
 
 async function saveTask(task) {
+  if (!task.completed && isDueSoon(task.due)) task.priority = "High";
   if (!currentUser || !supabaseClient) {
     const index = assignments.findIndex(item => item.id === task.id);
     if (index >= 0) assignments[index] = task;
@@ -304,12 +324,9 @@ async function toggleTask(id, completed) {
   const wasCompleted = task.completed;
   task.completed = completed;
 
-  if (!wasCompleted && completed) {
-    window.dispatchEvent(new CustomEvent("studytrack:task-completed", { detail: { taskId: id } }));
-  }
-
-  if (!currentUser || !supabaseClient) writeLocalAssignments();
-  else {
+  if (!currentUser || !supabaseClient) {
+    writeLocalAssignments();
+  } else {
     const { error } = await supabaseClient
       .from("assignments")
       .update({ completed })
@@ -319,8 +336,21 @@ async function toggleTask(id, completed) {
     if (error) {
       task.completed = wasCompleted;
       toast("Couldn't update assignment.");
+      renderAssignments();
+      return;
     }
   }
+
+  if (!wasCompleted && completed) {
+    window.dispatchEvent(new CustomEvent("studytrack:task-completed", { detail: { taskId: id } }));
+    activeFilter = "completed";
+    toast("Assignment completed! +10 XP ⭐");
+  } else if (wasCompleted && !completed) {
+    activeFilter = "active";
+  }
+  document.querySelectorAll(".filter-tab").forEach(tab => {
+    tab.classList.toggle("active", tab.dataset.filter === activeFilter);
+  });
   renderAssignments();
 }
 
@@ -349,7 +379,7 @@ $("assignmentForm").addEventListener("submit", async event => {
     title,
     subject: $("subjectInput").value,
     due: $("dueInput").value,
-    priority: $("priorityInput").value,
+    priority: isDueSoon($("dueInput").value) ? "High" : $("priorityInput").value,
     completed: false,
     createdAt: new Date().toISOString()
   };
@@ -464,7 +494,7 @@ function showTimer() {
 function stopTimer() {
   clearInterval(timerInterval);
   timerInterval = null;
-  $("startTimer").textContent = selectedMode === "focus" ? "Start focus" : "Start break";
+  $("startTimer").textContent = selectedMode === "focus" ? "Start studying" : "Start break";
   showTimer();
 }
 
@@ -487,7 +517,7 @@ function selectTimer(minutes, mode = "focus") {
     );
   });
   $("timerStatus").textContent = mode === "focus" ? "Ready when you are." : "Take a moment to recharge.";
-  $("startTimer").textContent = mode === "focus" ? "Start focus" : "Start break";
+  $("startTimer").textContent = mode === "focus" ? "Start studying" : "Start break";
   showTimer();
 }
 
@@ -517,7 +547,7 @@ $("startTimer").addEventListener("click", () => {
   }
 
   $("startTimer").textContent = "Pause";
-  $("timerStatus").textContent = "You're in focus mode. Keep going!";
+  $("timerStatus").textContent = "Study session in progress. Keep going!";
   timerInterval = setInterval(() => {
     timerSeconds--;
     showTimer();
@@ -716,6 +746,15 @@ $("removeBackground").addEventListener("click", async () => {
 
 /* ---------- Authentication ---------- */
 
+function dismissIntro() {
+  $("introScreen").classList.add("hidden");
+  document.querySelector(".app-shell").classList.remove("intro-locked");
+}
+
+$("introGuest").addEventListener("click", dismissIntro);
+$("introSignIn").addEventListener("click", () => { dismissIntro(); showAuth("signin"); });
+$("introSignUp").addEventListener("click", () => { dismissIntro(); showAuth("signup"); });
+
 function showAuth(mode = "signin") {
   if (!supabaseClient) {
     toast("Add your Supabase project URL and public key in script.js first.");
@@ -868,7 +907,10 @@ async function initializeAuth() {
   }
 
   const { data: { session } } = await supabaseClient.auth.getSession();
-  if (session?.user) await handleSignedIn(session.user);
+  if (session?.user) {
+    dismissIntro();
+    await handleSignedIn(session.user);
+  }
 
   supabaseClient.auth.onAuthStateChange((_event, session) => {
     if (session?.user && (!currentUser || currentUser.id !== session.user.id)) {
