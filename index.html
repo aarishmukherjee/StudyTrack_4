@@ -15,7 +15,8 @@
   <script src="gamification.js" defer></script>
 </head>
 <body>
-  <div class="app-shell">
+  <section class="intro-screen" id="introScreen" aria-labelledby="introTitle"><div class="intro-card"><div class="intro-brand"><span class="brand-mark">S</span> Study<span>Track</span><i>.</i></div><div class="eyebrow">YOUR NEXT CHAPTER STARTS HERE</div><h1 id="introTitle">Make room for <span>big progress.</span></h1><p>Keep assignments organized, build focused study habits, and celebrate every win along the way.</p><div class="intro-highlights"><span>✓ Assignment tracker</span><span>◷ Study timer</span><span>⚡ XP & achievements</span></div><div class="intro-actions"><button class="primary-button" id="introSignIn" type="button">Sign in</button><button class="secondary-button" id="introSignUp" type="button">Create free account</button></div><button class="intro-guest" id="introGuest" type="button">Explore as a guest →</button><small>Free to use. No payment details. Ever.</small></div></section>
+  <div class="app-shell intro-locked">
     <aside class="sidebar">
       <a class="brand" href="#dashboard"><span class="brand-mark">S</span> Study<span>Track</span><i>.</i></a>
 
@@ -23,7 +24,7 @@
       <nav class="navigation">
         <a class="nav-link active" href="#dashboard"><span>⌂</span> Dashboard</a>
         <a class="nav-link" href="#assignments"><span>▤</span> Assignments</a>
-        <a class="nav-link" href="#focus"><span>◷</span> Focus room</a>
+        <a class="nav-link" href="#focus"><span>◷</span> Study timer</a>
         <a class="nav-link" href="#achievements"><span>✦</span> Achievements</a>
         <a class="nav-link" href="#settings"><span>⚙</span> Appearance</a>
       </nav>
@@ -132,7 +133,7 @@
             <div class="filter-tabs" role="group" aria-label="Filter assignments">
               <button class="filter-tab active" data-filter="all" type="button">All</button>
               <button class="filter-tab" data-filter="active" type="button">To do</button>
-              <button class="filter-tab" data-filter="completed" type="button">Done</button>
+              <button class="filter-tab" data-filter="completed" type="button">Completed</button>
             </div>
             <select id="sortSelect" class="sort-select" aria-label="Sort assignments">
               <option value="date">Due date</option><option value="priority">Priority</option><option value="newest">Recently added</option>
@@ -154,7 +155,7 @@
 
           <section class="panel timer-panel" id="focus">
             <div class="eyebrow">FOCUS MODE</div>
-            <h2>Focus room</h2>
+            <h2>Study timer</h2>
             <p class="muted small-copy">Pick a session and settle in.</p>
             <div class="timer-modes">
               <button class="timer-mode active" data-minutes="25" data-mode="focus" type="button">Focus</button>
@@ -171,10 +172,10 @@
             <div class="timer-display" id="timerDisplay">25:00</div>
             <div class="timer-status" id="timerStatus">Ready when you are.</div>
             <div class="timer-controls">
-              <button class="primary-button" id="startTimer" type="button">Start focus</button>
+              <button class="primary-button" id="startTimer" type="button">Start studying</button>
               <button class="secondary-button" id="resetTimer" type="button">Reset</button>
             </div>
-            <div class="session-note">🎧 Put distractions aside. You've got this.</div>
+            <div class="session-note">🎧 Set a goal, start the timer, and make this session count.</div>
           </section>
 
           <section class="quote-card">
