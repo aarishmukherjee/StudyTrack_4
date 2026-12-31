@@ -634,3 +634,19 @@ body.has-background .sidebar { backdrop-filter: blur(18px); }
   color: var(--muted);
   font-size: 10px;
 }
+
+/* Overdue assignment indicator */
+.overdue-task { background: #fff7f7; }
+.overdue-task .task-info small { color: #c2414b; }
+.overdue-badge {
+  flex-shrink: 0;
+  padding: 5px 8px;
+  border-radius: 20px;
+  background: #ffe3e5;
+  color: #bd3541;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .35px;
+}
+body[data-theme="midnight"] .overdue-task,
+body[data-theme="plum"] .overdue-task { background: #382b3b; }
