@@ -596,3 +596,37 @@ body.has-background .sidebar { backdrop-filter: blur(18px); }
   .footer { flex-direction: column; }
   .auth-card { padding: 23px; }
 }
+
+
+/* Custom focus duration control */
+.focus-duration {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg);
+}
+.focus-duration label {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+}
+.focus-duration-control {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.focus-duration-control input {
+  width: 68px;
+  padding: 7px 8px;
+  text-align: center;
+  font-weight: 800;
+}
+.focus-duration-control span {
+  color: var(--muted);
+  font-size: 10px;
+}
