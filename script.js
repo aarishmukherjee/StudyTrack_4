@@ -30,6 +30,7 @@ let toastTimeout;
 let editingTaskId = null;
 
 const quotes = [
+  // Original quotes already in StudyTrack.
   ["You don't have to be perfect. You just have to begin.", "A little reminder"],
   ["Great things are done by a series of small things brought together.", "Vincent van Gogh"],
   ["Believe you can and you're halfway there.", "Theodore Roosevelt"],
@@ -40,15 +41,10 @@ const quotes = [
   ["Start where you are. Use what you have. Do what you can.", "Arthur Ashe"],
   ["It does not matter how slowly you go as long as you do not stop.", "Confucius"],
 
-  // Original StudyTrack lines inspired by the requested people and stories.
-  ["Make the work so consistent that the results have no choice but to show up.", "Aarish-inspired original"],
-  ["Stay calm, keep your standards high, and let the work speak.", "Amay-inspired original"],
-  ["Talent gets attention. Practice builds the player who can deliver.", "Inspired by Michael Jordan"],
-  ["Keep your confidence, trust your preparation, and take the next shot.", "Inspired by Stephen Curry"],
-  ["It isn't about having an easy path. It's about refusing to quit on the climb.", "Inspired by Rocky Balboa"],
-  ["Build something that lasts, and never forget who helped you build it.", "Inspired by The Godfather"],
-  ["Suit up for the challenge. Your future self is counting on you.", "Inspired by How I Met Your Mother"],
-  ["Cool under pressure. Smart with the plan. Better together.", "Inspired by Brooklyn Nine-Nine"]
+  // Personal quotes supplied by Aarish.
+  ["Don't chase success. Chase excellence and success will chase you.", "Aarish Mukherjee"],
+  ["Be someone your younger self would look up to.", "Amay Bhardwaj"],
+  ["You miss 100% of the shots you don't take.", "Michael Jordan"]
 ];
 
 function toast(message) {
