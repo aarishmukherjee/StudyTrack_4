@@ -21,8 +21,9 @@ let currentUser = null;
 let assignments = [];
 let activeFilter = "all";
 let authMode = "signin";
-let timerSeconds = 25 * 60;
-let selectedMinutes = 25;
+let selectedMinutes = Math.min(180, Math.max(1, Number(localStorage.getItem("stFocusDuration")) || 25));
+let selectedMode = "focus";
+let timerSeconds = selectedMinutes * 60;
 let timerInterval = null;
 let focusSessions = Number(localStorage.getItem("stFocusSessions") || 0);
 let toastTimeout;
@@ -428,23 +429,49 @@ function showTimer() {
 function stopTimer() {
   clearInterval(timerInterval);
   timerInterval = null;
-  $("startTimer").textContent = "Start focus";
+  $("startTimer").textContent = selectedMode === "focus" ? "Start focus" : "Start break";
   showTimer();
 }
 
-function selectTimer(minutes) {
+function selectTimer(minutes, mode = "focus") {
   stopTimer();
-  selectedMinutes = minutes;
-  timerSeconds = minutes * 60;
+  selectedMinutes = Math.min(180, Math.max(1, Number(minutes) || 1));
+  selectedMode = mode;
+  timerSeconds = selectedMinutes * 60;
+
+  if (mode === "focus") {
+    $("focusDuration").value = selectedMinutes;
+    localStorage.setItem("stFocusDuration", String(selectedMinutes));
+  }
+
   document.querySelectorAll(".timer-mode").forEach(button => {
-    button.classList.toggle("active", Number(button.dataset.minutes) === minutes);
+    button.classList.toggle(
+      "active",
+      button.dataset.mode === mode &&
+      (mode !== "focus" || Number(button.dataset.minutes) === 25 && selectedMinutes === 25)
+    );
   });
-  $("timerStatus").textContent = minutes === 25 ? "Ready when you are." : "Take a moment to recharge.";
+  $("timerStatus").textContent = mode === "focus" ? "Ready when you are." : "Take a moment to recharge.";
+  $("startTimer").textContent = mode === "focus" ? "Start focus" : "Start break";
   showTimer();
 }
 
 document.querySelectorAll(".timer-mode").forEach(button => {
-  button.addEventListener("click", () => selectTimer(Number(button.dataset.minutes)));
+  button.addEventListener("click", () => {
+    const mode = button.dataset.mode || (Number(button.dataset.minutes) === 25 ? "focus" : "break");
+    selectTimer(Number(button.dataset.minutes), mode);
+  });
+});
+
+$("focusDuration").value = selectedMinutes;
+$("focusDuration").addEventListener("change", event => {
+  const value = Number(event.target.value);
+  if (!Number.isInteger(value) || value < 1 || value > 180) {
+    event.target.value = selectedMinutes;
+    toast("Choose a focus time from 1 to 180 minutes.");
+    return;
+  }
+  selectTimer(value, "focus");
 });
 
 $("startTimer").addEventListener("click", () => {
@@ -462,13 +489,13 @@ $("startTimer").addEventListener("click", () => {
 
     if (timerSeconds <= 0) {
       stopTimer();
-      if (selectedMinutes === 25) {
+      if (selectedMode === "focus") {
         focusSessions++;
         localStorage.setItem("stFocusSessions", String(focusSessions));
         setStreak();
         updateStats();
         toast("Focus session complete! +25 XP 🎉");
-        $("timerStatus").textContent = "Session complete. Take a break!";
+        $("timerStatus").textContent = "Focus session complete. Take a break!";
       } else {
         toast("Break finished. Ready for another round?");
         $("timerStatus").textContent = "Break finished. Ready when you are.";
