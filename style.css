@@ -622,9 +622,13 @@ body.has-background .sidebar { backdrop-filter: blur(18px); }
 }
 .focus-duration-control input {
   width: 68px;
+  min-height: 36px;
   padding: 7px 8px;
   text-align: center;
   font-weight: 800;
+  cursor: text;
+  pointer-events: auto;
+  user-select: text;
 }
 .focus-duration-control span {
   color: var(--muted);
