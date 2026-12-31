@@ -229,8 +229,20 @@ function renderAssignments() {
     const title = document.createElement("strong");
     title.textContent = task.title;
     const details = document.createElement("small");
-    details.textContent = `${task.subject} · Due ${dateLabel(task.due)}`;
+    const isOverdue = !task.completed && Boolean(task.due) && task.due < todayString();
+    details.textContent = isOverdue
+      ? `${task.subject} · Was due ${dateLabel(task.due)}`
+      : `${task.subject} · Due ${dateLabel(task.due)}`;
     info.append(title, details);
+
+    if (isOverdue) {
+      const overdue = document.createElement("span");
+      overdue.className = "overdue-badge";
+      overdue.textContent = "OVERDUE";
+      overdue.setAttribute("aria-label", "This assignment is overdue");
+      item.classList.add("overdue-task");
+      item.append(checkbox, info, overdue);
+    }
 
     const priority = document.createElement("span");
     priority.className = `priority ${task.priority}`;
@@ -256,7 +268,11 @@ function renderAssignments() {
     remove.addEventListener("click", () => deleteTask(task.id));
 
     actions.append(edit, remove);
-    item.append(checkbox, info, priority, actions);
+    if (item.classList.contains("overdue-task")) {
+      item.append(priority, actions);
+    } else {
+      item.append(checkbox, info, priority, actions);
+    }
     list.append(item);
   });
 
