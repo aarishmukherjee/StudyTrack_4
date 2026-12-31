@@ -20,7 +20,7 @@ const $ = id => document.getElementById(id);
 
 let currentUser = null;
 let assignments = [];
-let activeFilter = "all";
+let activeFilter = "active";
 let authMode = "signin";
 let selectedMinutes = Math.min(180, Math.max(1, Number(localStorage.getItem("stFocusDuration")) || 25));
 let selectedMode = "focus";
