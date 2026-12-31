@@ -11,7 +11,7 @@ const supabaseReady =
   !SUPABASE_URL.includes("YOUR_") &&
   !SUPABASE_KEY.includes("YOUR_");
 
-const supabase = supabaseReady
+const supabaseClient = supabaseReady
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
   : null;
 
