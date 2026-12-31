@@ -908,7 +908,7 @@ async function initializeAuth() {
 
   const { data: { session } } = await supabaseClient.auth.getSession();
   if (session?.user) {
-    dismissIntro();
+    $("introGuest").textContent = "Continue to dashboard";
     await handleSignedIn(session.user);
   }
 
